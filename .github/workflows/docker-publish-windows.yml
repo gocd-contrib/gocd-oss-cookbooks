@@ -35,7 +35,7 @@ jobs:
           - { distro: windows-2025, edition: ltsc2025 }
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -61,7 +61,7 @@ jobs:
             type=schedule,pattern={{date 'YYYYMMDD'}}
 
       - name: Build and push
-        uses: mr-smithers-excellent/docker-build-push@3714eb54de0c1b0f96899c36190090b21cd44a6e # v7.1
+        uses: mr-smithers-excellent/docker-build-push@d5c61b2f16a7e023c9bc5a81335ad0030486980d # v7.2
         with:
           dockerfile: windowsservercore.Dockerfile
           # no secrets/buildkit support for windows, so have to be content with the ephemeral read-only token being in the layer :(
